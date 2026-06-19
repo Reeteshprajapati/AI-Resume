@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #F8FAFC;
+  --color-background-section: #F1F5F9;
+
+  --color-typography-heading: #0F172A;
+  --color-typography-body: #475569;
+  --color-typography-light: #94A3B8;
+
+  --color-accent-blue: #2563EB;
+  --color-accent-purple: #7C3AED;
+  --color-accent-green: #16A34A;
+  --color-accent-orange: #EA580C;
+
+  --font-sans: 'Inter', 'Outfit', sans-serif;
+
+  --shadow-premium: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.03);
+  --shadow-premium-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-luxury: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 1px 0 rgba(0, 0, 0, 0.02);
+}
+
+@layer base {
+  body {
+    @apply bg-background-secondary text-typography-body font-sans antialiased selection:bg-blue-600/10 selection:text-blue-600;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-typography-heading tracking-tight;
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+/* Premium White Luxury utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shine_8s_linear_infinite];
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Custom UI cards styling */
+.premium-card {
+  @apply bg-white border border-slate-100 rounded-2xl shadow-luxury hover:shadow-premium-hover transition-all duration-300 ease-out;
+}
+
+/* Custom premium button hover scales */
+.btn-premium {
+  @apply transition-all duration-300 transform active:scale-95 hover:shadow-md;
+}
